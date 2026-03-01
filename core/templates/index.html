@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Python Master Arena</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="layout">
+
+<div class="quiz-card">
+<h1>🐍 Python Master Arena</h1>
+<form method="post">
+{% csrf_token %}
+{{ form.as_p }}
+<button type="submit">Проверить</button>
+</form>
+
+{% if message %}
+<div class="result">{{ message }}</div>
+{% endif %}
+</div>
+
+<div class="leaderboard">
+<h2>🏆 Топ 10</h2>
+{% for l in leaders %}
+<div class="leader-item">
+<span>{{ l.name }}</span>
+<strong>{{ l.score }}</strong>
+</div>
+{% empty %}
+<p>Пока нет результатов</p>
+{% endfor %}
+</div>
+
+</div>
+
+</body>
+</html>
